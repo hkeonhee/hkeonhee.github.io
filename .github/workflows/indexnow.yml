@@ -1,0 +1,14 @@
+# 사이트가 바뀌면 IndexNow 를 쓰는 검색엔진(Bing, Naver 등)에 알린다
+name: Tell search engines
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for i in $(seq 1 20); do curl -fsS "https://hkeonhee.github.io/6f0c3b0f5b7f4d0c9a2e41d8a7c95b13.txt" && break; sleep 15; done
+          curl -sS -w '%{http_code}\n' "https://api.indexnow.org/indexnow?url=https%3A%2F%2Fhkeonhee.github.io%2F&key=6f0c3b0f5b7f4d0c9a2e41d8a7c95b13"
